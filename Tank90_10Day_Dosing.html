@@ -132,10 +132,10 @@
 
 <header>
   <a class="hub-link" href="index.html"><span class="arrow">←</span> Back to hub</a>
-  <div class="eyebrow">S2 600 · LPS · Bridge Schedule</div>
+  <div class="eyebrow">S2 600 · LPS · Dosing Schedule</div>
   <h1>Dosing Schedule</h1>
-  <p class="subtitle">Updated August 21, 2026 — extended schedule covering <strong>August 21 – September 15</strong>. Next ICP not planned until Sept 15. Hammer recession remains the primary focus.</p>
-  <p class="subtitle" style="margin-top:8px; color:var(--stop);">Volume correction: system is 70 gal total (not 90) — current water volume in tank + sump is ~65 gal. All dose-per-gallon math should reference 65–70 gal.</p>
+  <p class="subtitle">Updated September 22, 2026 — <strong>2-month schedule covering Sept 22 – Nov 22</strong>, following the September ICP results (MSR246870). Next ICP not planned until ~Nov 22.</p>
+  <p class="subtitle" style="margin-top:8px; color:var(--stop);">System is 70 gal total, ~65 gal current water volume (tank + sump) — all dose-per-gallon math below uses 65 gal.</p>
   <svg class="pulse" viewBox="0 0 600 36" preserveAspectRatio="none">
     <path class="pulse" d="M0,18 L60,18 L75,4 L90,32 L105,18 L180,18 L195,10 L210,26 L225,18 L300,18 L315,4 L330,32 L345,18 L420,18 L435,10 L450,26 L465,18 L540,18 L555,4 L570,32 L585,18 L600,18"/>
   </svg>
@@ -143,25 +143,35 @@
 
 <main>
   <div class="banner danger">
-    <strong>Still stopped:</strong> Fluoride (was 2.04 mg/L, target 1.5) and <strong>Iodine (was 227.6 µg/L, target 75–95 — over 2× ceiling)</strong> — both need a fresh retest before resuming either. Neither has been rechecked since the Jul 15 ICP.
+    <strong>Nutrients — confirmed elevated by ICP:</strong> Phosphate 0.46 mg/L (target 0.03–0.1, urgent) — matches ongoing Hanna tracking. Nitrate 29.01 mg/L (target 2–15) — higher than recent Hanna readings; trust the lab number. Continue GFO and WC-based export; retest every 3–4 days initially.
   </div>
   <div class="banner" style="border-color:rgba(248,113,113,0.3);">
-    <strong style="color:var(--danger);">Status as of Aug 16 (post-WC):</strong> 25-gallon water change performed (larger than the planned 20 gal). <strong>ESV Part 1 (Alk) is currently OFF</strong>, paused since the WC — restart at a reduced <strong>~14–15 ml/day</strong> (down from 18) once Salifert confirms Alk below 8.5. Part 2 (Ca/Mg) holding at 15 ml/day, unchanged. Retest Mg before dosing any standalone top-up — the larger-than-planned WC volume may have already shifted it.
+    <strong style="color:var(--danger);">Cobalt — STOP dosing.</strong> ICP shows 0.72 µg/L, above the 0.05–0.2 target (flipped from the July pattern where it was low). Iodine swung the other way — 34.2 µg/L, below the 75–95 target, despite being over 2× ceiling back in July — resuming daily dosing at a conservative starting rate. Vanadium (1.56 µg/L) is close to its ~1–2 target, near-maintenance dose.
+  </div>
+  <div class="banner" style="border-color:rgba(240,171,252,0.35);">
+    <strong style="color:var(--correction);">Correction dosing (from the Sept ICP, real RM tool calculations):</strong> Boron, Potassium, Magnesium, Barium, Fluoride, Molybdenum, Rubidium, Zinc, Caesium — scheduled below over the first 3 days of this window. Calcium, Bromide, Strontium, and Nickel need no correction.
   </div>
   <div class="banner" style="border-color:rgba(251,191,36,0.35);">
-    <strong style="color:var(--stop);">Recurring Mg pattern:</strong> Mg has now dropped below floor three separate times despite Part 2 running continuously. The fixed Ca:Mg ratio in the combined stock may not match this tank's actual consumption — worth building a small recurring standalone Mg dose into the routine going forward.
+    <strong style="color:var(--warn);">Reminder:</strong> Caesium is still deferred — not currently in stock. Correction dose noted below for when it's on hand; add with the next supply order.
   </div>
-  <div class="banner" style="border-color:rgba(251,191,36,0.35);">
-    <strong style="color:var(--warn);">Reminder:</strong> Caesium is still deferred — not currently in stock, add with the next supply order.
+  <div class="banner">
+    <strong>Lithium context:</strong> 536 µg/L, rated urgent by the lab (vs. 150 ceiling) but continuing its expected decline from the confirmed-benign ESV B-Ionic source (807→677→536). Not a new concern.
   </div>
 
-  <div class="section-label" style="margin-top:8px;">Daily routine (every day, Aug 21 – Sept 15)</div>
+  <div class="section-label" style="margin-top:8px;">Daily routine (every day, Sept 22 – Nov 22)</div>
   <div class="day-card" style="padding:4px 0;">
     <div class="day-body" style="border-top:none; padding-top:16px;">
       <div class="section-label">Daily trace elements</div>
       <div id="dailyList"></div>
-      <div class="section-label">Stopped — retest before resuming</div>
+      <div class="section-label">Stopped</div>
       <div id="stoppedList"></div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:28px; color:var(--correction);">Correction dosing — first 3 days only (Sept 22–24)</div>
+  <div class="day-card" style="padding:4px 0; border-color:rgba(240,171,252,0.3);">
+    <div class="day-body" style="border-top:none; padding-top:16px;">
+      <div id="correctionSchedule"></div>
     </div>
   </div>
 
@@ -174,16 +184,19 @@
   <div class="watch">
     <h2>Ongoing watch items this window</h2>
     <ul>
-      <li><strong>Alk restart</strong> — top priority. Pump is off; check Salifert soon and restart at ~14–15 ml/day once confirmed below 8.5. Don't leave it off indefinitely.</li>
-      <li><strong>Hammer recession</strong> — primary focus. Recovery timeline 4–8 weeks minimum from original onset.</li>
-      <li><strong>GFO</strong> — stays paused until Hammer shows active tissue recovery. When restarted: 30–45 min every other day max, test PO4 every 3 days, max 0.05 mg/L drop per week.</li>
-      <li><strong>Livestock note</strong> — Yellow Tang lost during the first travel window (~Jul 18–26); working assessment was HLLE with possible contribution from the earlier Fluoride overdose. Worth a visual health check on remaining fish given this history.</li>
-      <li><strong>Lighting change</strong> — new custom LPS program (via Acclimation mode) started Aug 16. Day 11 handoff to full custom values lands ~Aug 26 — watch closely around that transition.</li>
+      <li><strong>PO4/NO3</strong> — ICP-confirmed elevated (0.46 mg/L, 29.01 mg/L). Continue GFO + fortnightly WC export. Test every 3–4 days initially, stretching out once a clear downward trend is established.</li>
+      <li><strong>Cobalt</strong> — stopped (0.72, above target). Retest before resuming.</li>
+      <li><strong>Iodine</strong> — resuming daily dosing at a conservative rate (was 227.6 in July, now 34.2 — swung to deficient). Dosed daily until 75–95 achieved, per the Handbook's special-case protocol; adjust from ICP to ICP.</li>
+      <li><strong>Alk pump</strong> — currently 9 ml/day (reduced from 12 given the pattern of running strong). Watch for the same creep pattern seen before; trim further if it starts climbing past 8.5 again.</li>
+      <li><strong>Ca pump (Part 2)</strong> — currently off; Ca has been declining slowly and is at/near target. Restart consideration once it approaches the 420 floor.</li>
+      <li><strong>Hammer recession</strong> — ongoing. Recovery timeline 4–8 weeks minimum from original onset.</li>
+      <li><strong>Livestock note</strong> — Yellow Tang lost during the first travel window (~Jul 18–26); working assessment was HLLE with possible Fluoride-overdose contribution. Continue routine health checks on remaining fish.</li>
+      <li><strong>Caesium</strong> — still deferred, not in stock. Correction dose noted in the schedule above for whenever it's added.</li>
     </ul>
   </div>
 </main>
 
-<footer>S2 600 · Dosing Hub · Generated August 21, 2026</footer>
+<footer>S2 600 · Dosing Hub · Generated September 22, 2026</footer>
 
 <script>
 const dailyItems = [
@@ -192,19 +205,15 @@ const dailyItems = [
   {name:"Manganese — DIY Mn Gluconate (100 µg/mL)", dose:"4.5 ml"},
   {name:"Chromium — RM Classic", dose:"0.5 ml"},
   {name:"Nickel — RM Classic", dose:"1.6 ml"},
-  {name:"Cobalt — RM Classic", dose:"1.1 ml"},
   {name:"Selenium — RM NANO", dose:"2.0 ml"},
-  {name:"Vanadium — drops", dose:"3 drops"},
+  {name:"Vanadium — drops (near target, maintenance rate)", dose:"1 drop"},
+  {name:"Iodine — RM Iodide (resuming — was overdosed, now deficient)", dose:"1–2 drops"},
 ];
 
 const stoppedItems = [
-  {name:"Fluoride — RM", dose:"no dosing (ICP: 2.04, still above 2.0) — retest first"},
-  {name:"Iodine — Seachem drops", dose:"STOP — ICP: 227.6 (target 75–95) — retest first"},
+  {name:"Cobalt — RM Classic", dose:"STOP — ICP: 0.72 µg/L (target 0.05–0.2) — retest before resuming"},
 ];
 
-// Second travel pause: Jul 31 - Aug 9 (not shown as individual cards — see banner above).
-// Trace dosing resumes today, Aug 9. Mysis feed every 2-3 days lights-out; photo every 3-4 days.
-// No corrections due this window — Jul 15 ICP correction plan completed Jul 28.
 const dailyList = document.getElementById('dailyList');
 dailyItems.forEach(it => {
   dailyList.innerHTML += `
@@ -225,15 +234,62 @@ stoppedItems.forEach(it => {
     </div>`;
 });
 
-// Key checkpoints across the Aug 21 - Sept 15 window
+// Correction doses computed from the Sept ICP (MSR246870) via the real RM ICP-MS Assessment tool, 65-gal basis.
+const correctionDays = [
+  {date:"Mon, Sept 22", items:[
+    {name:"Boron (final day)", dose:"6.15 ml"},
+    {name:"Magnesium (final day)", dose:"94.59 ml"},
+    {name:"Potassium (day 1 of 2)", dose:"52.73 ml"},
+    {name:"Barium (day 1 of 3) — elevated first-target 30 µg/L", dose:"18.44 ml"},
+    {name:"Fluoride (day 1 of 3)", dose:"18.86 ml"},
+    {name:"Molybdenum (day 1 of 3)", dose:"5.50 ml"},
+    {name:"Rubidium (day 1 of 2)", dose:"18.11 ml"},
+    {name:"Zinc (day 1 of 2)", dose:"0.31 ml"},
+    {name:"Caesium (day 1 of 2) — DEFERRED, not in stock", dose:"0.46 ml"},
+  ]},
+  {date:"Tue, Sept 23", items:[
+    {name:"Potassium (final day)", dose:"52.73 ml"},
+    {name:"Barium (day 2 of 3)", dose:"18.44 ml"},
+    {name:"Fluoride (day 2 of 3)", dose:"18.86 ml"},
+    {name:"Molybdenum (day 2 of 3)", dose:"5.50 ml"},
+    {name:"Rubidium (final day)", dose:"18.11 ml"},
+    {name:"Zinc (final day)", dose:"0.31 ml"},
+    {name:"Caesium (final day) — DEFERRED, not in stock", dose:"0.46 ml"},
+  ]},
+  {date:"Wed, Sept 24", items:[
+    {name:"Barium (final day)", dose:"18.44 ml"},
+    {name:"Fluoride (final day)", dose:"18.86 ml"},
+    {name:"Molybdenum (final day)", dose:"5.50 ml"},
+  ]},
+];
+
+const correctionContainer = document.getElementById('correctionSchedule');
+correctionDays.forEach(day => {
+  correctionContainer.innerHTML += `<div class="section-label" style="margin-top:14px;">${day.date}</div>`;
+  day.items.forEach(it => {
+    correctionContainer.innerHTML += `
+      <label class="item correction">
+        <input type="checkbox">
+        <span class="item-name">${it.name}</span>
+        <span class="item-dose">${it.dose}</span>
+      </label>`;
+  });
+});
+
+// Key checkpoints across the Sept 22 - Nov 22 window
 const checkpoints = [
-  {date:"Aug 21–22", title:"Alk retest + restart", detail:"Check Salifert Alk. If below 8.5, restart ESV Part 1 at ~14–15 ml/day (down from 18). Also retest Mg before dosing any standalone top-up — the 25-gal WC may have already shifted it."},
-  {date:"Aug 26", title:"Lighting Day 11 handoff", detail:"Acclimation mode switches to the full custom LPS program today. Watch the Hammers and Micromussa closely around this transition — it's a step change, not fully continuous."},
-  {date:"Aug 30", title:"Fortnightly WC due", detail:"~2 weeks after the Aug 16 change. Pause ESV Part 1 before/during, same as always."},
-  {date:"Sept 2–4", title:"Alk/Ca/Mg check-in", detail:"Routine confirmation the restarted rates are holding, especially given the tank's history of drift between checks."},
-  {date:"Sept 9–11", title:"Fluoride &amp; Iodine retest", detail:"Both have been stopped since the Jul 15 ICP without a recheck. Worth testing before the next ICP to know whether either can resume."},
-  {date:"Sept 12–13", title:"Pre-ICP check-in", detail:"Final Salifert round before sending the next ICP sample — baseline to compare lab results against."},
-  {date:"Sept 15", title:"Send next ICP", detail:"Per your own plan. Sample before daily dosing, before lights, mid-water column."},
+  {date:"Sept 24–25", title:"Correction dosing complete", detail:"All 9 correction elements (Boron, Potassium, Magnesium, Barium, Fluoride, Molybdenum, Rubidium, Zinc, Caesium) finish by end of day Sept 24. Next correction plan will be computed from the ~Nov 22 ICP."},
+  {date:"Sept 25–26", title:"PO4/NO3 retest", detail:"First follow-up after the correction week. Confirm GFO/WC export continuing to work; adjust rate if flat or still climbing."},
+  {date:"Oct 1", title:"Fortnightly WC", detail:"Pause Alk pump before/during, per standard practice."},
+  {date:"Oct 1–3", title:"Alk/Ca/Mg check-in", detail:"Confirm the 9 ml/day Alk rate is holding without the creep pattern seen in Sept; assess whether Ca (Part 2 off) needs restarting."},
+  {date:"Oct 8", title:"PO4/NO3 + Iodine check", detail:"Assess nutrient trend now stretching to weekly; check Iodine progress toward the 75–95 target and adjust daily drops if needed."},
+  {date:"Oct 15", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
+  {date:"Oct 22", title:"Mid-window PO4/NO3 + Iodine", detail:"One month in — should show a clear trend by now on nutrients and Iodine."},
+  {date:"Oct 29", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
+  {date:"Nov 5", title:"Cobalt retest", detail:"Check whether Cobalt has come back into the 0.05–0.2 range; resume daily dosing if so."},
+  {date:"Nov 12", title:"Fortnightly WC + Alk/Ca/Mg + PO4/NO3", detail:"Combined check-in as the next ICP approaches."},
+  {date:"Nov 19–20", title:"Pre-ICP check-in", detail:"Final Salifert/Hanna round before sending the next sample — baseline to compare lab results against."},
+  {date:"Nov 22", title:"Send next ICP", detail:"Per the 2-month plan. Sample before daily dosing, before lights, mid-water column."},
 ];
 
 const cpContainer = document.getElementById('checkpoints');
