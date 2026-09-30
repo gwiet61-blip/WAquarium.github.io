@@ -134,7 +134,7 @@
   <a class="hub-link" href="index.html"><span class="arrow">←</span> Back to hub</a>
   <div class="eyebrow">S2 600 · LPS · Dosing Schedule</div>
   <h1>Dosing Schedule</h1>
-  <p class="subtitle">Updated September 22, 2026 — <strong>2-month schedule covering Sept 22 – Nov 22</strong>, following the September ICP results (MSR246870). Next ICP not planned until ~Nov 22.</p>
+  <p class="subtitle">Updated September 30, 2026 — <strong>2-month schedule covering Sept 22 – Nov 22</strong>, following the September ICP results (MSR246870). Correction dosing was interrupted by a week-long travel gap (Sept 23–29) and resumes today. Next ICP not planned until ~Nov 22, adjusted to ~Nov 29 given the interruption.</p>
   <p class="subtitle" style="margin-top:8px; color:var(--stop);">System is 70 gal total, ~65 gal current water volume (tank + sump) — all dose-per-gallon math below uses 65 gal.</p>
   <svg class="pulse" viewBox="0 0 600 36" preserveAspectRatio="none">
     <path class="pulse" d="M0,18 L60,18 L75,4 L90,32 L105,18 L180,18 L195,10 L210,26 L225,18 L300,18 L315,4 L330,32 L345,18 L420,18 L435,10 L450,26 L465,18 L540,18 L555,4 L570,32 L585,18 L600,18"/>
@@ -149,7 +149,7 @@
     <strong style="color:var(--danger);">Cobalt — STOP dosing.</strong> ICP shows 0.72 µg/L, above the 0.05–0.2 target (flipped from the July pattern where it was low). Iodine swung the other way — 34.2 µg/L, below the 75–95 target, despite being over 2× ceiling back in July — resuming daily dosing at a conservative starting rate. Vanadium (1.56 µg/L) is close to its ~1–2 target, near-maintenance dose.
   </div>
   <div class="banner" style="border-color:rgba(240,171,252,0.35);">
-    <strong style="color:var(--correction);">Correction dosing (from the Sept ICP, real RM tool calculations):</strong> Boron, Potassium, Magnesium, Barium, Fluoride, Molybdenum, Rubidium, Zinc, Caesium — scheduled below over the first 3 days of this window. Calcium, Bromide, Strontium, and Nickel need no correction.
+    <strong style="color:var(--correction);">Correction dosing status:</strong> Boron and Magnesium completed Sept 22. Travel (Sept 23–29) interrupted the remaining 2 days — <strong>today (Sept 30) is the final correction day</strong>: Barium, Fluoride, and Molybdenum final doses. Potassium, Rubidium, and Zinc final doses were completed Sept 29 before this update. Calcium, Bromide, Strontium, and Nickel needed no correction.
   </div>
   <div class="banner" style="border-color:rgba(251,191,36,0.35);">
     <strong style="color:var(--warn);">Reminder:</strong> Caesium is still deferred — not currently in stock. Correction dose noted below for when it's on hand; add with the next supply order.
@@ -196,7 +196,7 @@
   </div>
 </main>
 
-<footer>S2 600 · Dosing Hub · Generated September 22, 2026</footer>
+<footer>S2 600 · Dosing Hub · Generated September 30, 2026</footer>
 
 <script>
 const dailyItems = [
@@ -235,33 +235,22 @@ stoppedItems.forEach(it => {
 });
 
 // Correction doses computed from the Sept ICP (MSR246870) via the real RM ICP-MS Assessment tool, 65-gal basis.
+// Actual timeline: Day 1 (Sept 22) dosed, then travel Sept 23-29 interrupted the plan.
+// Day 2 doses (Potassium/Rubidium/Zinc final, Barium/Fluoride/Molybdenum day 2) completed Sept 29 on return.
+// Today (Sept 30) is the final correction day.
 const correctionDays = [
-  {date:"Mon, Sept 22", items:[
-    {name:"Boron (final day)", dose:"6.15 ml"},
-    {name:"Magnesium (final day)", dose:"94.59 ml"},
-    {name:"Potassium (day 1 of 2)", dose:"52.73 ml"},
-    {name:"Barium (day 1 of 3) — elevated first-target 30 µg/L", dose:"18.44 ml"},
-    {name:"Fluoride (day 1 of 3)", dose:"18.86 ml"},
-    {name:"Molybdenum (day 1 of 3)", dose:"5.50 ml"},
-    {name:"Rubidium (day 1 of 2)", dose:"18.11 ml"},
-    {name:"Zinc (day 1 of 2)", dose:"0.31 ml"},
-    {name:"Caesium (day 1 of 2) — DEFERRED, not in stock", dose:"0.46 ml"},
-  ]},
-  {date:"Tue, Sept 23", items:[
-    {name:"Potassium (final day)", dose:"52.73 ml"},
-    {name:"Barium (day 2 of 3)", dose:"18.44 ml"},
-    {name:"Fluoride (day 2 of 3)", dose:"18.86 ml"},
-    {name:"Molybdenum (day 2 of 3)", dose:"5.50 ml"},
-    {name:"Rubidium (final day)", dose:"18.11 ml"},
-    {name:"Zinc (final day)", dose:"0.31 ml"},
-    {name:"Caesium (final day) — DEFERRED, not in stock", dose:"0.46 ml"},
-  ]},
-  {date:"Wed, Sept 24", items:[
+  {date:"Wed, Sept 30 (today — final correction day)", items:[
     {name:"Barium (final day)", dose:"18.44 ml"},
     {name:"Fluoride (final day)", dose:"18.86 ml"},
     {name:"Molybdenum (final day)", dose:"5.50 ml"},
   ]},
 ];
+
+const completedNote = document.createElement('div');
+completedNote.className = 'note';
+completedNote.style.marginBottom = '16px';
+completedNote.innerHTML = '<strong style="color:var(--text);">Already completed:</strong> Boron &amp; Magnesium (Sept 22), Potassium/Rubidium/Zinc final doses + Barium/Fluoride/Molybdenum day 2 (Sept 29). Caesium correction still fully owed — not in stock.';
+document.getElementById('correctionSchedule').appendChild(completedNote);
 
 const correctionContainer = document.getElementById('correctionSchedule');
 correctionDays.forEach(day => {
@@ -276,20 +265,20 @@ correctionDays.forEach(day => {
   });
 });
 
-// Key checkpoints across the Sept 22 - Nov 22 window
+// Key checkpoints across the Sept 30 - Nov 29 window (shifted ~1 week from original plan due to the travel interruption)
 const checkpoints = [
-  {date:"Sept 24–25", title:"Correction dosing complete", detail:"All 9 correction elements (Boron, Potassium, Magnesium, Barium, Fluoride, Molybdenum, Rubidium, Zinc, Caesium) finish by end of day Sept 24. Next correction plan will be computed from the ~Nov 22 ICP."},
-  {date:"Sept 25–26", title:"PO4/NO3 retest", detail:"First follow-up after the correction week. Confirm GFO/WC export continuing to work; adjust rate if flat or still climbing."},
-  {date:"Oct 1", title:"Fortnightly WC", detail:"Pause Alk pump before/during, per standard practice."},
-  {date:"Oct 1–3", title:"Alk/Ca/Mg check-in", detail:"Confirm the 9 ml/day Alk rate is holding without the creep pattern seen in Sept; assess whether Ca (Part 2 off) needs restarting."},
-  {date:"Oct 8", title:"PO4/NO3 + Iodine check", detail:"Assess nutrient trend now stretching to weekly; check Iodine progress toward the 75–95 target and adjust daily drops if needed."},
-  {date:"Oct 15", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
-  {date:"Oct 22", title:"Mid-window PO4/NO3 + Iodine", detail:"One month in — should show a clear trend by now on nutrients and Iodine."},
-  {date:"Oct 29", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
-  {date:"Nov 5", title:"Cobalt retest", detail:"Check whether Cobalt has come back into the 0.05–0.2 range; resume daily dosing if so."},
-  {date:"Nov 12", title:"Fortnightly WC + Alk/Ca/Mg + PO4/NO3", detail:"Combined check-in as the next ICP approaches."},
-  {date:"Nov 19–20", title:"Pre-ICP check-in", detail:"Final Salifert/Hanna round before sending the next sample — baseline to compare lab results against."},
-  {date:"Nov 22", title:"Send next ICP", detail:"Per the 2-month plan. Sample before daily dosing, before lights, mid-water column."},
+  {date:"Sept 30 (today)", title:"Correction dosing complete", detail:"Final day — Barium, Fluoride, Molybdenum. All 9 correction elements from the Sept ICP now done (Caesium excepted, not in stock). Next correction plan will be computed from the ~Nov 29 ICP."},
+  {date:"Oct 1–2", title:"PO4/NO3 retest", detail:"First follow-up after corrections wrap up. Confirm GFO/WC export continuing to work; adjust rate if flat or still climbing."},
+  {date:"Oct 5–6", title:"Fortnightly WC", detail:"Pause Alk pump before/during, per standard practice."},
+  {date:"Oct 6–8", title:"Alk/Ca/Mg check-in", detail:"Confirm the 9 ml/day Alk rate is holding without the creep pattern seen in Sept; assess whether Ca (Part 2 off) needs restarting."},
+  {date:"Oct 13", title:"PO4/NO3 + Iodine check", detail:"Assess nutrient trend now stretching to weekly; check Iodine progress toward the 75–95 target and adjust daily drops if needed."},
+  {date:"Oct 19–20", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
+  {date:"Oct 27", title:"Mid-window PO4/NO3 + Iodine", detail:"About a month in — should show a clear trend by now on nutrients and Iodine."},
+  {date:"Nov 2–3", title:"Fortnightly WC + Alk/Ca/Mg", detail:"Routine check-in."},
+  {date:"Nov 10", title:"Cobalt retest", detail:"Check whether Cobalt has come back into the 0.05–0.2 range; resume daily dosing if so."},
+  {date:"Nov 16–17", title:"Fortnightly WC + Alk/Ca/Mg + PO4/NO3", detail:"Combined check-in as the next ICP approaches."},
+  {date:"Nov 26–27", title:"Pre-ICP check-in", detail:"Final Salifert/Hanna round before sending the next sample — baseline to compare lab results against."},
+  {date:"Nov 29", title:"Send next ICP", detail:"Shifted ~1 week from the original Nov 22 target, given the Sept 23–29 travel interruption. Sample before daily dosing, before lights, mid-water column."},
 ];
 
 const cpContainer = document.getElementById('checkpoints');

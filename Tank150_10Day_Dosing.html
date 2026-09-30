@@ -20,6 +20,8 @@
     --correction-dim:#4A3350;
     --good:#4ADE80;
     --warn:#FBBF24;
+    --danger:#F87171;
+    --danger-dim:#3A1E1E;
   }
   *{box-sizing:border-box;}
   body{
@@ -70,6 +72,10 @@
     padding:16px 20px; font-size:14px; color:var(--muted); margin-bottom:32px;
   }
   .banner strong{ color:var(--text); }
+  .banner.danger{ border-color:rgba(248,113,113,0.3); }
+  .banner.danger strong{ color:var(--danger); }
+  .item.stopped{ opacity:0.55; }
+  .item.stopped .item-dose{ color:var(--danger); text-decoration:line-through; }
   .day-card{
     background:var(--surface); border:1px solid var(--border); border-radius:12px;
     margin-bottom:16px; overflow:hidden;
@@ -129,26 +135,32 @@
 
 <header>
   <a class="hub-link" href="index.html"><span class="arrow">←</span> Back to hub</a>
-  <div class="eyebrow">Tank 150 · SPS · Bridge Schedule</div>
+  <div class="eyebrow">Tank 150 · SPS · Dosing Schedule</div>
   <h1>Dosing Schedule</h1>
-  <p class="subtitle">Updated August 21, 2026 — extended schedule covering <strong>August 21 – September 15</strong>. Next ICP not planned until Sept 15, so this window is longer than the usual 10-day format.</p>
+  <p class="subtitle">Updated September 30, 2026 — following the September ICP (MSR236100, sampled Sept 22). <strong>Only Sept 30 and Oct 1 AM are available for dosing before a travel gap until ~Oct 6</strong> — correction schedule built around this, with residual items flagged for resumption after return.</p>
   <svg class="pulse" viewBox="0 0 600 36" preserveAspectRatio="none">
     <path class="pulse" d="M0,18 L60,18 L75,4 L90,32 L105,18 L180,18 L195,10 L210,26 L225,18 L300,18 L315,4 L330,32 L345,18 L420,18 L435,10 L450,26 L465,18 L540,18 L555,4 L570,32 L585,18 L600,18"/>
   </svg>
 </header>
 
 <main>
-  <div class="banner">
-    <strong>Status as of Aug 20:</strong> Alk — Trident 7.64 → true ≈8.16 dKH, Salifert 8.3 (both in range, pump holding at 160 ml/day). Ca — Salifert 440, right at target ceiling (pump holding at 95 ml/day). Mg — Trident 1293 → true ≈1310 (in range), but Salifert readings are currently unreliable: an old kit read 1230, a freshly opened kit read 1410 — neither trusted yet. <strong>Retest Mg (Trident + new Salifert kit) around Aug 22–23</strong> before drawing conclusions.
+  <div class="banner danger">
+    <strong>🚩 Salinity discrepancy, unresolved:</strong> same-day Trident read 40.4, but the ICP measured 36.0 — a 4.4 ppt gap, too large to be a normal offset. Not used in any calculation here (36.0 used instead). Worth double-checking/re-testing when possible.
   </div>
-  <div class="banner">
-    <strong>No correction dosing this window</strong> — the Jul correction plan completed Jul 31, and no new ICP is planned until Sept 15. Daily trace elements only.
+  <div class="banner" style="border-color:rgba(248,113,113,0.3);">
+    <strong style="color:var(--danger);">Nutrients — good news:</strong> Phosphate 0.055 mg/L (in range!) and Nitrate 4.65 mg/L (in range) — the GFO work paid off. No nutrient action needed this window.
+  </div>
+  <div class="banner" style="border-color:rgba(240,171,252,0.35);">
+    <strong style="color:var(--correction);">Correction dosing (from the Sept ICP, real RM tool calculations):</strong> Boron, Bromide, Potassium, Strontium, Barium, Fluoride, Rubidium, Zinc, Caesium. Given the travel constraint, only 2 days of dosing fit before the gap — see the schedule below for exactly what's owed after returning (~Oct 6), especially <strong>Fluoride, which needs 12 days total</strong>.
   </div>
   <div class="banner" style="border-color:rgba(251,191,36,0.35);">
-    <strong style="color:var(--warn);">Reminder:</strong> Caesium is still deferred — not currently in stock, add with the next supply order. Not part of the daily checklist below until you have it on hand.
+    <strong style="color:var(--warn);">Offsets updated from this ICP:</strong> Alk = Trident + 0.33 (was +0.52). Mg = Trident − 19 (reversed from the old +17 — Trident now reads high, not low). Ca offset +36 this cycle, consistent with the known unreliable +5 to +67 range.
+  </div>
+  <div class="banner">
+    <strong>Chromium: STOP dosing</strong> (1.58 µg/L, elevated). <strong>Iodine at maintenance</strong> (95.5, top of target — don't push higher). Caesium still deferred, not in stock.
   </div>
 
-  <div class="section-label" style="margin-top:8px;">Daily routine (every day, Aug 21 – Sept 15)</div>
+  <div class="section-label" style="margin-top:8px;">Daily routine</div>
   <div class="day-card" style="padding:4px 0;">
     <div class="day-body" style="border-top:none; padding-top:16px;">
       <div class="section-label">Daily trace elements</div>
@@ -158,22 +170,37 @@
     </div>
   </div>
 
-  <div class="section-label" style="margin-top:28px;">Key checkpoints this window</div>
+  <div class="section-label" style="margin-top:28px; color:var(--correction);">Correction dosing — Sept 30 &amp; Oct 1 only (travel Oct 2–6)</div>
+  <div class="day-card" style="padding:4px 0; border-color:rgba(240,171,252,0.3);">
+    <div class="day-body" style="border-top:none; padding-top:16px;">
+      <div id="correctionSchedule"></div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:28px; color:var(--danger);">Residual corrections — resume after return (~Oct 6)</div>
+  <div class="day-card" style="padding:4px 0; border-color:rgba(248,113,113,0.3);">
+    <div class="day-body" style="border-top:none; padding-top:16px;">
+      <div id="residualList"></div>
+      <div class="note">Fluoride is the long one — 10 more days needed after the 2 already dosed before travel. Don't restart any of these from day 1; pick up from where they left off.</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:28px;">Key checkpoints</div>
   <div id="checkpoints"></div>
 
   <div class="watch">
     <h2>Ongoing watch items this window</h2>
     <ul>
-      <li><strong>Mg test-kit conflict</strong> — top priority right now. Old Salifert kit (1230) vs. new kit (1410) vs. Trident+17 (~1310) don't agree. Don't dose Mg based on any single number until this resolves — see checkpoint below.</li>
-      <li><strong>NO3</strong> — last known reading below floor. Continue TDO pellets daily.</li>
-      <li><strong>PO4</strong> — ICP showed in-range (0.051) on Jul 15, but Hanna disagreed same week. Recheck periodically.</li>
-      <li><strong>Chaeto</strong> — do not harvest until back to tennis-ball size.</li>
-      <li><strong>ICP</strong> — next one planned for Sept 15 (per your own timeline, not urgent before then). Correction plan for the following cycle will be computed once results are back.</li>
+      <li><strong>Salinity discrepancy</strong> — top priority to resolve once home. Re-test and compare against the ICP's 36.0.</li>
+      <li><strong>Fluoride correction</strong> — 12-day total correction, only 2 days done before travel. Will still be mid-correction for a while after returning.</li>
+      <li><strong>Mg offset reversed</strong> — Trident now reading high instead of low relative to true. Worth another same-day Trident/Salifert or Trident/ICP comparison to confirm this holds before fully trusting it going forward.</li>
+      <li><strong>Chromium</strong> — stopped, elevated per ICP. Retest before resuming.</li>
+      <li><strong>Next ICP</strong> — not yet scheduled; this cycle's correction plan should carry the tank for a while given how much was addressed.</li>
     </ul>
   </div>
 </main>
 
-<footer>Tank 150 · Dosing Hub · Generated August 21, 2026</footer>
+<footer>Tank 150 · Dosing Hub · Generated September 30, 2026</footer>
 
 <script>
 const dailyItems = [
@@ -181,15 +208,18 @@ const dailyItems = [
   {name:"Copper — DIY CuCl₂ (37 µg/mL)", dose:"5.6 ml"},
   {name:"Manganese — DIY Mn Gluconate (100 µg/mL)", dose:"32.5 ml"},
   {name:"Cobalt — RM Classic", dose:"6.5 ml"},
-  {name:"Chromium — RM Classic", dose:"1.6 ml"},
   {name:"Selenium — RM NANO", dose:"7.9 ml"},
   {name:"Nickel — RM Classic", dose:"5.5 ml"},
-  {name:"Vanadium — drops", dose:"11 drops"},
-  {name:"Iodine — Seachem Reef Iodide", dose:"6–8 drops"},
+  {name:"Vanadium — drops (in range, maintenance)", dose:"11 drops"},
+  {name:"Iodine — Seachem Reef Iodide (at target, maintenance)", dose:"6–8 drops"},
+];
+
+const stoppedItems = [
+  {name:"Chromium — RM Classic", dose:"STOP — ICP: 1.58 µg/L (target 0.2–0.5) — retest before resuming"},
 ];
 
 const recurring = [
-  {name:"GFO reactor window", dose:"12:00–15:00"},
+  {name:"GFO reactor window", dose:"3 hrs/day"},
   {name:"TDO pellets", dose:"daily"},
 ];
 
@@ -202,6 +232,14 @@ dailyItems.forEach(it => {
       <span class="item-dose">${it.dose}</span>
     </label>`;
 });
+stoppedItems.forEach(it => {
+  dailyList.innerHTML += `
+    <div class="item stopped">
+      <input type="checkbox" disabled>
+      <span class="item-name">${it.name}</span>
+      <span class="item-dose">${it.dose}</span>
+    </div>`;
+});
 
 const recurringList = document.getElementById('recurringList');
 recurring.forEach(it => {
@@ -213,13 +251,65 @@ recurring.forEach(it => {
     </label>`;
 });
 
-// Key checkpoints across the Aug 21 - Sept 15 window
+// Correction doses from the Sept ICP (MSR236100), via the real RM ICP-MS Assessment tool, 150-gal basis.
+// Only 2 dosing days available before travel (Sept 30, Oct 1) — durations exceed this, residual tracked separately.
+const correctionDays = [
+  {date:"Wed, Sept 30 (today)", items:[
+    {name:"Boron (final day)", dose:"70.98 ml"},
+    {name:"Potassium (final day)", dose:"162.23 ml"},
+    {name:"Barium (final day)", dose:"24.53 ml"},
+    {name:"Strontium (day 1 of 4)", dose:"8.15 ml"},
+    {name:"Bromide (day 1 of 3)", dose:"91.13 ml"},
+    {name:"Fluoride (day 1 of 12)", dose:"54.42 ml"},
+    {name:"Rubidium (day 1 of 2)", dose:"49.83 ml"},
+    {name:"Zinc (day 1 of 3)", dose:"0.77 ml"},
+  ]},
+  {date:"Thu, Oct 1 (AM, before travel)", items:[
+    {name:"Strontium (day 2 of 4)", dose:"8.15 ml"},
+    {name:"Bromide (day 2 of 3)", dose:"91.13 ml"},
+    {name:"Fluoride (day 2 of 12)", dose:"54.42 ml"},
+    {name:"Rubidium (final day)", dose:"49.83 ml"},
+    {name:"Zinc (day 2 of 3)", dose:"0.77 ml"},
+  ]},
+];
+
+const correctionContainer = document.getElementById('correctionSchedule');
+correctionDays.forEach(day => {
+  correctionContainer.innerHTML += `<div class="section-label" style="margin-top:14px;">${day.date}</div>`;
+  day.items.forEach(it => {
+    correctionContainer.innerHTML += `
+      <label class="item correction">
+        <input type="checkbox">
+        <span class="item-name">${it.name}</span>
+        <span class="item-dose">${it.dose}</span>
+      </label>`;
+  });
+});
+
+const residualItems = [
+  {name:"Strontium — 2 more days needed", dose:"8.15 ml/day"},
+  {name:"Bromide — 1 more day needed", dose:"91.13 ml"},
+  {name:"Fluoride — 10 more days needed (12-day total correction)", dose:"54.42 ml/day"},
+  {name:"Zinc — 1 more day needed", dose:"0.77 ml"},
+  {name:"Caesium — full correction still owed, not in stock", dose:"1.09 ml/day × 2 days"},
+];
+const residualList = document.getElementById('residualList');
+residualItems.forEach(it => {
+  residualList.innerHTML += `
+    <label class="item correction">
+      <input type="checkbox">
+      <span class="item-name">${it.name}</span>
+      <span class="item-dose">${it.dose}</span>
+    </label>`;
+});
+
+// Key checkpoints
 const checkpoints = [
-  {date:"Aug 22–23", title:"Mg retest", detail:"Test Trident + the newly opened Salifert Mg kit. Old kit read 1230 (outlier, likely degraded), new kit read 1410 (100 mg/L above Trident+17's ~1310). Don't dose Mg until this resolves — if 1410 repeats, the Trident+17 offset itself may need recalibrating."},
-  {date:"Aug 28–30", title:"Alk/Ca check-in", detail:"Routine confirmation both pumps (160 ml/day Alk, 95 ml/day Ca) are still holding steady."},
-  {date:"Sept 5–7", title:"Alk/Ca/Mg check-in", detail:"Mid-window check given no ICP cross-reference until the 15th — worth catching any drift early rather than finding out at month's end."},
-  {date:"Sept 12–13", title:"Pre-ICP check-in", detail:"Final Salifert/Trident round before sending the next ICP sample — good baseline to compare the lab results against."},
-  {date:"Sept 15", title:"Send next ICP", detail:"Per your own plan. Take the sample before daily dosing, before lights, mid-water column, consistent with prior cycles. Correction plan will be computed once results are back."},
+  {date:"Sept 30 – Oct 1", title:"Correction dosing (partial)", detail:"Boron, Potassium, Barium complete today. Strontium/Bromide/Fluoride/Zinc/Rubidium get 2 days each before travel — see residual list above for what's left."},
+  {date:"Oct 2–6", title:"Travel — no dosing", detail:"Automated pumps continue running unattended. No RM trace or correction dosing during this window."},
+  {date:"Oct 6–7", title:"Resume dosing + residual corrections", detail:"Pick up Strontium/Bromide/Fluoride/Zinc from where they left off — don't restart from day 1. Daily trace elements resume as normal."},
+  {date:"Oct 8–10", title:"Salinity + Alk/Ca/Mg check-in", detail:"Resolve the Trident 40.4 vs. ICP 36.0 salinity discrepancy. Confirm whether the new Mg offset (Trident −19) holds with a fresh comparison."},
+  {date:"Mid-to-late Oct", title:"Fluoride correction should be completing", detail:"12-day total correction, started Sept 30 — expect this to wrap up roughly 2 weeks after dosing resumes post-travel."},
 ];
 
 const cpContainer = document.getElementById('checkpoints');

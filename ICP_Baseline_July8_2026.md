@@ -488,6 +488,20 @@ Both recipes target a **100 µg/mL** concentration, matching the equivalent RM C
 
 **Sept 21, 2026 — Tank 150:** Salifert — Alk 8.3 (in range). Ca 440 (right at target ceiling — essentially ideal). Trident (noon) — Alk 7.44 → true ≈7.96 (reasonably close agreement with Salifert), Ca 451 (unreliable per established pattern), Mg 1400 (consistent with recent mild-overshoot range, no action). **Third consecutive stable Salifert reading for both Alk and Ca** (Sept 18/20/21: Alk 8.5/8.5/8.3, Ca 450/445/440) — a clean, gently-settling trend rather than the earlier volatility. Confirms the tank has genuinely stabilized at 120 ml/day Alk / 50 ml/day Ca. **ICP sampling prepped for tomorrow (Sept 22) AM** — conditions look good for a sample that reflects true steady-state chemistry. Daily RM dosing completed on both Tank 150 and S2 600 today.
 
+**Tank 150, Ca offset data point:** Trident 510, Salifert 450 — **offset +60 mg/L**, near the upper bound of this tank's established +5 to +67 mg/L unreliable range for Trident Ca. Reinforces Salifert as the only trusted source for this parameter on this tank. **Trend check:** Salifert Ca 450 (Sept 18) → 445 (Sept 20) → 440 (Sept 21) → **450 (today)** — gentle oscillation right around the 440–450 ceiling, not a climbing trend. **Decision: hold Ca dosing at 50 ml/day** — no evidence it's pushing Ca higher, and no reason to cut further given the tank isn't running below target.
+
+**Third travel pause: ~1 week starting tomorrow (Sept 23).** Daily RM trace element dosing completed today on both Tank 150 and S2 600 before departure — no RM dosing will occur for approximately one week. **Automated pumps (Alk/Ca on both tanks, Part 2 status on S2 600) continue running unattended, per established practice.**
+
+**S2 600 correction schedule — interrupted after Day 1.** Only **Day 1 (Sept 22)** of the 3-day correction plan was completed: Boron (final), Magnesium (final), and the first day of Potassium, Barium, Fluoride, Molybdenum, Rubidium, Zinc, and Caesium (Caesium still deferred, not in stock regardless). **Still owed once dosing resumes (~Sept 29–30):**
+- Potassium — 1 more day (was 2-day correction, only day 1 done)
+- Barium — 2 more days (was 3-day correction)
+- Fluoride — 2 more days (was 3-day correction)
+- Molybdenum — 2 more days (was 3-day correction)
+- Rubidium — 1 more day (was 2-day correction)
+- Zinc — 1 more day (was 2-day correction)
+
+**Plan: resume the correction schedule from where it left off immediately upon return**, rather than restarting from Day 1 — Boron and Magnesium are already complete and don't need repeating. This pushes the full correction completion date to roughly a week later than originally planned (~Sept 24 → ~Oct 1), but doesn't invalidate any of the doses already given.
+
 **Sept 20, 2026 — Tank 150, diatom bloom noted:** Dusty brown algae growing on rocks over the past several days — confirmed as diatoms (no hair algae, no cyanobacteria present). Occurring ~17 days post-rockscape event, right at the tail end of the typical 1–3 week new-rock diatom bloom window. **RODI ruled out as a contributing factor** — TDS has read 0.00 consistently for over a year, cross-checked via the same-day ICP sample sent with S2 600. Low-confidence secondary possibility: trace silicates in the Fritz RPM salinity-correction concentrate used Sept 4–9, though unconfirmed. UV sterilizer present but only affects free-floating diatoms in the water column, not those already established on rock surfaces — expected to have limited effect on the existing bloom. **No cleanup crew addition recommended** — current grazers (2 tangs, white urchin, rabbitfish, 5 trochus added ~Sept 10) aren't well-suited to diatoms specifically, and diatoms are self-limiting as silica depletes. **Plan: let it run its course 1–2 more weeks**; if still building rather than fading by early October, revisit.
 
 **Sept 20, 2026 — S2 600:** Salifert — Alk 8.6 (up slightly from 8.5 on Sept 14, essentially flat over 6 days at 9 ml/day — a much more stable pattern than the old 12 ml/day rate, which climbed 8.3→8.6→8.9 over a similar span). Ca 444 (flat vs. 445 on Sept 16, Part 2 still off). **No action needed on either** — both in a mild-but-stable equilibrium, just above ceiling. Holding current rates and deferring to the ICP results (~4 days out) for any further correction decisions.
@@ -649,3 +663,85 @@ All three are tight, small offsets — confirms Salifert has become reliable on 
 **Pollutants:** all clean — Aluminium, Lead, Cadmium, Arsenic, Uranium all well within limits, nothing flagged.
 
 **Discrepancy noted:** the report's own "ideal" Alkalinity is listed as 7.5 dKH, differing from this tank's established 7.8–8.5 target range used throughout this project. Today's 8.53 is at/near the top of *this tank's* established range, not concerning by the standard actually used for dosing decisions here.
+
+---
+
+## ICP Results Received — Tank 150, September 2026 (MSR236100)
+
+**Sample date: Sept 22, 2026, 06:00 (before lights, standard protocol). Analysis date: Sept 30, 2026. Tank size on report: 568 L (~150 gal) — matches established convention for this tank.**
+
+**Same-day Trident readings:** Salinity 40.4, Alk 7.2, Ca 395, Mg 1424.
+
+**🚩 Salinity discrepancy flagged, unresolved:** Trident showed 40.4 vs. the ICP's measured 36.0 — a 4.4 ppt gap, far too large to be a normal offset. Not used in any calculation below; the ICP's 36.0 was used instead. Needs verification (possible typo, different instrument, or reading-condition mismatch) — follow up when possible.
+
+**Offsets (using ICP true values as the anchor — more authoritative than home-test cross-comparisons):**
+- **Alk:** Trident 7.2 → true 7.53 → **offset +0.33** (true = Trident + 0.33). Differs from the long-standing +0.52 — treated as the new best estimate given it's anchored to an actual lab value.
+- **Mg:** Trident 1424 → true 1405 → **offset −19** (Trident now reads *higher* than true — reverses the established "+17" formula). Notable shift, flagged rather than papered over.
+- **Ca:** Trident 395 → true 431 → **offset +36**, consistent with this tank's established +5 to +67 unreliable range — confirms the known pattern with a trustworthy anchor.
+
+**Nutrients — good news:** Phosphate 0.055 mg/L (target 0.03–0.1, ✅ in range — the GFO work paid off). Nitrate 4.65 mg/L (target 2–15, ✅ fine). Nitrite n.n. Silicon 82 µg/L (fine).
+
+**Major elements:** Calcium 431 (fine), Magnesium 1405 (fine — no correction needed per tool), Potassium 396 (correction below), Strontium 6.9 (low, correction below), Boron 5.5 (low, correction below), Bromide 59 (low per RM tool's internal target of 85, correction below despite report showing this as "fine" against its own generic ideal).
+
+**Correction doses needed (real RM tool output, 150-gal basis):**
+| Element | Target | Dose | Duration |
+|---|---|---|---|
+| Boron | 6 mg/L | 70.98 ml/day | 1 day |
+| Bromide | 85 mg/L | 91.13 ml/day | 3 days |
+| Potassium | 410 mg/L | 162.23 ml/day | 1 day |
+| Strontium | 10 mg/L | 8.15 ml/day | 4 days |
+| Barium | 15 µg/L | 24.53 ml/day | 1 day |
+| **Fluoride** | 1.5 mg/L | 54.42 ml/day | **12 days** — long correction given severe depletion (0.35, rated urgent by lab) |
+| Rubidium | 300 µg/L | 49.83 ml/day | 2 days |
+| Zinc | 5 µg/L | 0.77 ml/day | 3 days |
+| Caesium | 5 µg/L | 1.09 ml/day | 2 days (still deferred — not in stock) |
+| Calcium, Magnesium, Molybdenum, Nickel | — | **No correction needed** | — |
+
+**Daily elements:**
+- **Chromium: STOP** — 1.58 µg/L, elevated (target 0.2–0.5), tool confirms 0 ml/day.
+- **Iron: below detection (n.n.)** — treated as a normal small daily top-up (0.05 ml/day), not an emergency correction, per the Handbook's daily-element philosophy (continuous small doses, never a one-time crisis correction).
+- **Cobalt, Manganese, Selenium, Copper** — continue small daily maintenance doses, similar scale to current practice.
+- **Iodine (95.5, target 75–95):** right at the top of target — hold at maintenance, don't push higher.
+- **Vanadium (1.59, target 1–2):** in range, continue current maintenance rate.
+
+**Pollutants:** all clean, nothing flagged.
+
+---
+
+## Sept 30, 2026 — Dosing Plan Given Travel Constraint
+
+**Available dosing window: today (Sept 30) and tomorrow AM (Oct 1) only — traveling again until Oct 6.** Both tanks' correction schedules built around this reality, with residual items clearly flagged for resumption after return.
+
+**S2 600 — assumed Sept 29 residual corrections completed as planned; today is the final correction day:**
+- Barium (final day): 18.44 ml
+- Fluoride (final day): 18.86 ml
+- Molybdenum (final day): 5.50 ml
+- **If Sept 29 wasn't actually dosed, flag this for correction** — plan assumes it was.
+- After today, S2 600's correction plan from the Sept ICP is fully complete. Tomorrow (Oct 1) reverts to pure daily-element maintenance.
+
+**Tank 150 — only 2 of the needed correction days fit before the gap:**
+
+*Today (Sept 30) — Day 1 of each correction:*
+- Boron (final, 1-day): 70.98 ml
+- Potassium (final, 1-day): 162.23 ml
+- Barium (final, 1-day): 24.53 ml
+- Strontium (day 1 of 4): 8.15 ml
+- Bromide (day 1 of 3): 91.13 ml
+- Fluoride (day 1 of 12): 54.42 ml
+- Rubidium (day 1 of 2): 49.83 ml
+- Zinc (day 1 of 3): 0.77 ml
+
+*Tomorrow (Oct 1) — Day 2:*
+- Strontium (day 2 of 4): 8.15 ml
+- Bromide (day 2 of 3): 91.13 ml
+- Fluoride (day 2 of 12): 54.42 ml
+- Rubidium (final day): 49.83 ml
+- Zinc (day 2 of 3): 0.77 ml
+
+**Residual, owed after return (~Oct 6):**
+- Strontium — 2 more days
+- Bromide — 1 more day
+- **Fluoride — 10 more days** (the long one — this correction won't be complete until well after the Oct 6 return)
+- Zinc — 1 more day
+
+**Daily trace element dosing continues as normal on both tanks today and tomorrow**, with Tank 150's Chromium now stopped (per the ICP) and S2 600's Cobalt still stopped (per its own ICP).
